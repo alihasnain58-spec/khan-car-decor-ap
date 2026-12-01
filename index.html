@@ -1,1 +1,201 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHAN CAR DECOR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#17233b;font-family:Arial,sans-serif}
+header{background:#101e3b;color:white;padding:24px 18px}
+header h2{color:#e6bd69;margin:0;letter-spacing:1px}
+header p{font-size:13px}
+nav{display:flex;overflow:auto;background:#172849;padding:9px;gap:5px}
+nav button{background:none;border:0;color:white;padding:12px;white-space:nowrap}
+nav button.active{background:#d8ad59;color:#17233b;border-radius:7px}
+main{max-width:850px;margin:auto;padding:16px}
+.page{display:none}
+.page.active{display:block}
+.card{background:white;padding:17px;border-radius:12px;margin:12px 0;box-shadow:0 2px 8px #0000000c}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border-left:4px solid #c69b4c}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+small{color:#718096}
+label{display:block;margin:13px 0 6px;font-size:13px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #d6dce5;border-radius:7px;font-size:15px;background:white}
+.primary{width:100%;background:#172849;color:white;padding:14px;border:0;border-radius:7px;margin-top:18px;font-weight:bold}
+.gold{color:#bd9140}
+.item{padding:12px 0;border-bottom:1px solid #eee}
+.tag{color:green;font-size:12px}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h2>KHAN CAR DECOR</h2>
+<p>PREMIUM WASHING • DETAILING • CAR SPA</p>
+<p>Burhanpur, Madhya Pradesh | WhatsApp: 8770112158</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+<button onclick="showPage('booking',this)">New Booking</button>
+<button onclick="showPage('services',this)">Services</button>
+<button onclick="showPage('workers',this)">Workers</button>
+<button onclick="showPage('records',this)">Bookings</button>
+</nav>
+
+<main>
+<section id="dashboard" class="page active">
+<h3>Business Dashboard</h3>
+<p>Welcome to KHAN CAR DECOR Admin</p>
+<div class="stats">
+<div class="card stat"><small>Total Bookings</small><strong id="total">0</strong></div>
+<div class="card stat"><small>Today's Sales</small><strong id="sales">₹0</strong></div>
+<div class="card stat"><small>Pending Jobs</small><strong id="pending">0</strong></div>
+<div class="card stat"><small>Completed Jobs</small><strong id="completed">0</strong></div>
+</div>
+<div class="card">
+<h3>Business Details</h3>
+<div class="item">Business: KHAN CAR DECOR</div>
+<div class="item">Phone: 8770112158</div>
+<div class="item">Workers: 2</div>
+<div class="item">Location: Burhanpur, MP</div>
+</div>
+</section>
+
+<section id="booking" class="page">
+<div class="card">
+<h3>New Customer Booking</h3>
+<form id="bookingForm">
+<label>Customer Name</label>
+<input id="customer" required placeholder="Customer name">
+<label>Mobile Number</label>
+<input id="phone" type="tel" required placeholder="Mobile number">
+<label>Vehicle</label>
+<input id="vehicle" required placeholder="Car model">
+<label>Service</label>
+<select id="service">
+<option>Foam Wash</option>
+<option>Express Wash</option>
+<option>Silver Wash</option>
+<option>Rubbing Polish</option>
+<option>Ceramic Coating</option>
+<option>Graphene Coating</option>
+<option>Deep Cleaning</option>
+<option>Interior Cleaning</option>
+<option>Headlight Polish</option>
+</select>
+<label>Booking Date</label>
+<input id="date" type="date" required>
+<label>Assigned Worker</label>
+<select id="worker">
+<option>Worker 1</option>
+<option>Worker 2</option>
+</select>
+<label>Amount (₹)</label>
+<input id="amount" type="number" min="0" required placeholder="Amount">
+<button class="primary" type="submit">SAVE BOOKING</button>
+</form>
+</div>
+</section>
+
+<section id="services" class="page">
+<div class="card">
+<h3>Our Services</h3>
+<div class="item">Foam Wash <b class="gold">₹300</b></div>
+<div class="item">Express Wash <b class="gold">From ₹150</b></div>
+<div class="item">Silver Wash <b class="gold">From ₹250</b></div>
+<div class="item">Rubbing Polish <b class="gold">Custom Quote</b></div>
+<div class="item">Ceramic Coating <b class="gold">Custom Quote</b></div>
+<div class="item">Graphene Coating <b class="gold">Custom Quote</b></div>
+<div class="item">Deep Cleaning <b class="gold">Custom Quote</b></div>
+<div class="item">Headlight Polish <b class="gold">Custom Quote</b></div>
+</div>
+</section>
+
+<section id="workers" class="page">
+<div class="card">
+<h3>Worker Management</h3>
+<div class="item">Worker 1 <span class="tag">Active</span></div>
+<div class="item">Worker 2 <span class="tag">Active</span></div>
+<p>Assign bookings to either worker.</p>
+<p>WhatsApp notifications will be added later.</p>
+</div>
+</section>
+
+<section id="records" class="page">
+<h3>Booking Records</h3>
+<div id="bookingList"></div>
+</section>
+</main>
+
+<footer>KHAN CAR DECOR © 2026<br>Premium Car Care Experience</footer>
+
+<script>
+let bookings=JSON.parse(localStorage.getItem('khanBookings')||'[]');
+
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+render();
+}
+
+function render(){
+document.getElementById('total').textContent=bookings.length;
+document.getElementById('pending').textContent=bookings.filter(b=>b.status==='Pending').length;
+document.getElementById('completed').textContent=bookings.filter(b=>b.status==='Completed').length;
+let today=new Date().toLocaleDateString('en-CA');
+let sales=bookings.filter(b=>b.date===today&&b.status==='Completed').reduce((s,b)=>s+b.amount,0);
+document.getElementById('sales').textContent='₹'+sales;
+
+document.getElementById('bookingList').innerHTML=bookings.length?
+bookings.map((b,i)=>`
+<div class="card">
+<b>${b.customer}</b> - ${b.vehicle}
+<div class="item">${b.service} | ₹${b.amount}</div>
+<div class="item">${b.date} | ${b.worker} | ${b.phone}</div>
+<label>Status</label>
+<select onchange="changeStatus(${i},this.value)">
+<option ${b.status==='Pending'?'selected':''}>Pending</option>
+<option ${b.status==='In Progress'?'selected':''}>In Progress</option>
+<option ${b.status==='Completed'?'selected':''}>Completed</option>
+</select>
+</div>`).join(''):'<div class="card">No bookings yet.</div>';
+}
+
+function changeStatus(i,status){
+bookings[i].status=status;
+save();
+}
+
+function save(){
+localStorage.setItem('khanBookings',JSON.stringify(bookings));
+render();
+}
+
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+e.preventDefault();
+bookings.push({
+customer:customer.value,
+phone:phone.value,
+vehicle:vehicle.value,
+service:service.value,
+date:date.value,
+worker:worker.value,
+amount:Number(amount.value),
+status:'Pending'
+});
+save();
+this.reset();
+alert('Booking saved successfully!');
+showPage('records',document.querySelectorAll('nav button')[4]);
+});
+render();
+</script>
+</body>
+</html>
+
